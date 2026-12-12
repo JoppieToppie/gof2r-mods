@@ -44,6 +44,10 @@ allow when you turn the mod on; only allow scripts from authors you trust.
 4. The **Check submission** check downloads your zip and checks it as the game reads it. Once a maintainer merges the
    pull request, the mod is copied into a release of this repository and shows in the game within a few minutes.
 
+## Submitting a mod pack
+
+See the [pack submission guide](packs/README.md) for author ownership, supported versions, compatibility review, and test evidence. Packs are published after maintainer review through the existing pull request workflow.
+
 ## Updating your mod
 
 Raise `version` in your `mod.json` (a higher number than the catalog's: `1.1` after `1.0`, `1.10` after `1.9`), then:

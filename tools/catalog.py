@@ -39,6 +39,7 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "JoppieToppie/gof2r-mods")
 MAINTAINERS = {m.strip().lower() for m in os.environ.get("CATALOG_MAINTAINERS", "JoppieToppie").split(",") if m.strip()}
 CATALOG = os.path.join(ROOT, "catalog.json")
 SUBMISSIONS = os.path.join(ROOT, "submissions")
+PACKS = os.path.join(ROOT, "packs")
 FORMAT = 1
 
 MAX_ZIP = 1024 ** 3              # a release asset may be 2 GiB; mods past 1 GiB are refused
@@ -502,6 +503,97 @@ def git_show(ref, path):
         return None
 
 
+def parse_pack(pack_id, data, cat):
+    """Validate a reviewed pack against published mods without fetching any archives."""
+    if not isinstance(data, dict) or not ID_RE.fullmatch(pack_id):
+        raise ModError("a pack needs a valid file id and a JSON object")
+    fields = {"owner", "author", "name", "description", "designGoal", "gameVersions", "minGameVersion",
+              "maxGameVersion", "loadOrder", "tested", "members"}
+    if set(data) - fields:
+        raise ModError("unknown pack fields: " + ", ".join(sorted(set(data) - fields)))
+    owner = data.get("owner")
+    if not isinstance(owner, str) or not LOGIN_RE.fullmatch(owner):
+        raise ModError("a pack needs its owner's GitHub login")
+    if not english(text_of(data.get("description"))).strip():
+        raise ModError("a pack needs description")
+    for field in ("designGoal", "gameVersions", "loadOrder", "tested"):
+        if not isinstance(data.get(field), str) or not data[field].strip():
+            raise ModError("a pack needs nonempty text for " + field)
+    if not english(text_of(data.get("name"))).strip():
+        raise ModError("a pack needs a name")
+    for field in ("author", "minGameVersion", "maxGameVersion"):
+        if field in data and (not isinstance(data[field], str) or not data[field].strip()):
+            raise ModError(field + " must be nonempty text")
+    minimum, maximum = data.get("minGameVersion"), data.get("maxGameVersion")
+    if minimum and maximum and not version_at_least(maximum, minimum):
+        raise ModError("the game version range is reversed")
+    members = data.get("members")
+    if not isinstance(members, list) or not 1 <= len(members) <= 64:
+        raise ModError("a pack needs 1..64 ordered members")
+    ids = set()
+    for member in members:
+        if not isinstance(member, dict) or set(member) - {"id", "minVersion", "maxVersion", "reason"}:
+            raise ModError("each member needs id, minVersion, optional maxVersion, and reason")
+        mod_id = member.get("id")
+        if not isinstance(mod_id, str) or not ID_RE.fullmatch(mod_id) or mod_id in ids:
+            raise ModError("invalid or duplicate member id")
+        ids.add(mod_id)
+        entry = find(cat, mod_id)
+        if entry is None:
+            raise ModError("member is not published: " + mod_id)
+        if entry.get("owner", "").lower() != owner.lower():
+            raise ModError("each member must belong to the pack owner: " + mod_id)
+        required = member.get("minVersion")
+        upper = member.get("maxVersion")
+        if not isinstance(required, str) or not required.strip():
+            raise ModError("each member needs a tested minimum version")
+        if upper is not None and (not isinstance(upper, str) or not upper.strip()):
+            raise ModError("maxVersion must be nonempty text")
+        if not isinstance(member.get("reason"), str) or not member["reason"].strip():
+            raise ModError("explain how each member serves the pack's goal")
+        if not version_at_least(entry["version"], required) or (upper and not version_at_least(upper, entry["version"])):
+            raise ModError("the published member version is outside the supported range: " + mod_id)
+    return dict(data, id=pack_id)
+
+
+def read_pack(path, cat):
+    try:
+        with open(path, encoding="utf-8") as stream:
+            data = json.load(stream)
+    except (OSError, ValueError) as error:
+        raise ModError("unreadable pack: " + str(error)) from error
+    return parse_pack(os.path.splitext(os.path.basename(path))[0], data, cat)
+
+
+def check_pack_change(rel, author, base, cat):
+    old = git_show(base, rel) if base else None
+    try:
+        old_owner = json.loads(old).get("owner") if old else None
+    except (ValueError, AttributeError) as error:
+        raise ModError("the previous pack is unreadable") from error
+    pack_id = os.path.splitext(os.path.basename(rel))[0]
+    published = next((pack for pack in cat.get("packs", []) if pack["id"] == pack_id), None)
+    old_owner = old_owner or (published or {}).get("owner")
+    path = os.path.join(ROOT, rel)
+    pack = read_pack(path, cat) if os.path.exists(path) else None
+    why = may_change(author, old_owner, pack["owner"] if pack else None)
+    if why:
+        raise ModError(why)
+    return pack
+
+
+def collect_packs(cat):
+    packs, errors = [], []
+    for name in sorted(os.listdir(PACKS)) if os.path.isdir(PACKS) else []:
+        if not name.endswith(".json"):
+            continue
+        try:
+            packs.append(read_pack(os.path.join(PACKS, name), cat))
+        except ModError as error:
+            errors.append(name + ": " + str(error))
+    return packs, errors
+
+
 def cmd_check(args):
     """A pull request: only submissions/<id>.json files (unless a maintainer), each by its owner, each zip checked."""
     cat = load_catalog()
@@ -512,9 +604,18 @@ def cmd_check(args):
             files += [l.strip() for l in f if l.strip()]
     for path in files:
         rel = normalise(path)
+        if re.fullmatch(r"packs/[^/]+\.json", rel):
+            try:
+                pack = check_pack_change(rel, args.author, args.base, cat)
+                note = "removed on merge" if pack is None else "ownership and references checked; maintainer review required for coherence, compatibility and test evidence"
+                lines.append(f"- ✅ `{rel}`: {note}")
+            except ModError as error:
+                lines.append(f"- ❌ `{rel}`: {error}")
+                failed = True
+            continue
         if not re.fullmatch(r"submissions/[^/]+\.json", rel):
             if (args.author or "").lower() not in MAINTAINERS:
-                lines.append(f"- ❌ `{rel}`: a pull request may only add or change files in `submissions/`")
+                lines.append(f"- ❌ `{rel}`: a pull request may only add or change submission files in `submissions/` or `packs/`")
                 failed = True
             continue
         mod_id = os.path.splitext(os.path.basename(rel))[0]
@@ -638,6 +739,14 @@ def cmd_publish(args):
             if url and sub["github"]:   # a followed repository's release: kept, so the hourly run skips it
                 rejected[mod_id] = {"source": url, "why": str(e)}
                 changed = True
+    packs, pack_errors = collect_packs(cat)
+    for error in pack_errors:
+        lines.append("- ❌ Pack " + error)
+        failed = True
+    if packs != cat.get("packs", []):
+        cat["packs"] = packs
+        changed = True
+        lines.append(f"- Published {len(packs)} reviewed packs")
     if changed:
         save_catalog(cat)
     elif len(lines) == 2:
