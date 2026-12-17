@@ -1,6 +1,6 @@
 {
  "format": 1,
- "updated": "2026-12-17T00:05:01Z",
+ "updated": "2026-12-17T05:52:30Z",
  "repository": "JoppieToppie/gof2r-mods",
  "mods": [
   {
@@ -25,7 +25,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/courier_ships-v1.0/courier_ships-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 551,
+   "views": 553,
    "downloads": 108,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/courier_ships-source.zip",
    "follows": null
@@ -52,8 +52,8 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/epilogue-v1.0/epilogue-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 608,
-   "downloads": 116,
+   "views": 610,
+   "downloads": 117,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/epilogue-source.zip",
    "follows": null
   },
@@ -80,8 +80,8 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/exploding_bra-v1.0/exploding_bra-thumb.jpg",
    "published": "2026-11-19",
    "updated": "2026-11-19",
-   "views": 657,
-   "downloads": 53,
+   "views": 659,
+   "downloads": 54,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/exploding_bra-source.zip"
   },
   {
@@ -107,8 +107,8 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/frontier_systems-v1.1/frontier_systems-thumb.jpg",
    "published": "2026-11-19",
    "updated": "2026-11-21",
-   "views": 1440,
-   "downloads": 287,
+   "views": 1445,
+   "downloads": 288,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/frontier_systems-source.zip",
    "follows": null
   },
@@ -134,7 +134,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/heavy_ammo-v1.0/heavy_ammo-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 456,
+   "views": 457,
    "downloads": 46,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/heavy_ammo-source.zip",
    "follows": null
@@ -217,7 +217,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/kepler_guild-v1.0/kepler_guild-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 621,
+   "views": 623,
    "downloads": 115,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/kepler_guild-source.zip",
    "follows": null
@@ -296,7 +296,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/mass_effect_ships-v1.1/mass_effect_ships-thumb.jpg",
    "published": "2026-11-19",
    "updated": "2026-11-19",
-   "views": 895,
+   "views": 898,
    "downloads": 272,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/mass_effect_ships-source.zip",
    "follows": null
@@ -378,8 +378,8 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/plasma_arsenal-v1.1/plasma_arsenal-thumb.jpg",
    "published": "2026-11-19",
    "updated": "2026-11-21",
-   "views": 859,
-   "downloads": 164,
+   "views": 861,
+   "downloads": 165,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/plasma_arsenal-source.zip",
    "follows": null
   },
@@ -405,7 +405,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/scavenger-v1.0/scavenger-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 375,
+   "views": 376,
    "downloads": 46,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/scavenger-source.zip",
    "follows": null
@@ -513,8 +513,8 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/warlord_fleet-v1.0/warlord_fleet-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 714,
-   "downloads": 122,
+   "views": 716,
+   "downloads": 123,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/warlord_fleet-source.zip",
    "follows": null
   }
