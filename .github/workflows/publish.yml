@@ -6,7 +6,7 @@ name: Publish
 on:
   push:
     branches: [main]
-    paths: ["submissions/**"]
+    paths: ["submissions/**", "packs/**"]
   schedule:
     - cron: "41 * * * *"
   workflow_dispatch:
