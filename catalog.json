@@ -1,6 +1,6 @@
 {
  "format": 1,
- "updated": "2026-12-24T01:28:55Z",
+ "updated": "2026-12-24T10:23:21Z",
  "repository": "JoppieToppie/gof2r-mods",
  "mods": [
   {
@@ -25,7 +25,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/courier_ships-v1.0/courier_ships-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 631,
+   "views": 634,
    "downloads": 122,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/courier_ships-source.zip",
    "follows": null
@@ -52,7 +52,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/epilogue-v1.0/epilogue-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 713,
+   "views": 715,
    "downloads": 134,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/epilogue-source.zip",
    "follows": null
@@ -107,8 +107,8 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/frontier_systems-v1.1/frontier_systems-thumb.jpg",
    "published": "2026-11-19",
    "updated": "2026-11-21",
-   "views": 1663,
-   "downloads": 332,
+   "views": 1667,
+   "downloads": 333,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/frontier_systems-source.zip",
    "follows": null
   },
@@ -188,7 +188,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/hired_guns-v1.0/hired_guns-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 421,
+   "views": 422,
    "downloads": 82,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/hired_guns-source.zip",
    "follows": null
@@ -296,7 +296,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/mass_effect_ships-v1.1/mass_effect_ships-thumb.jpg",
    "published": "2026-11-19",
    "updated": "2026-11-19",
-   "views": 1022,
+   "views": 1024,
    "downloads": 318,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/mass_effect_ships-source.zip",
    "follows": null
@@ -323,7 +323,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/mixed_wings-v1.0/mixed_wings-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 426,
+   "views": 427,
    "downloads": 87,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/mixed_wings-source.zip",
    "follows": null
@@ -378,7 +378,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/plasma_arsenal-v1.1/plasma_arsenal-thumb.jpg",
    "published": "2026-11-19",
    "updated": "2026-11-21",
-   "views": 977,
+   "views": 979,
    "downloads": 187,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/plasma_arsenal-source.zip",
    "follows": null
@@ -432,7 +432,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sound_pack-v1.0/sound_pack-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 388,
+   "views": 389,
    "downloads": 82,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/sound_pack-source.zip",
    "follows": null
@@ -486,7 +486,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/turret_status-v1.0/turret_status-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 445,
+   "views": 446,
    "downloads": 93,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/turret_status-source.zip",
    "follows": null
@@ -513,7 +513,7 @@
    "thumb": "https://github.com/JoppieToppie/gof2r-mods/releases/download/warlord_fleet-v1.0/warlord_fleet-thumb.jpg",
    "published": "2026-11-21",
    "updated": "2026-11-21",
-   "views": 815,
+   "views": 817,
    "downloads": 142,
    "source": "https://github.com/JoppieToppie/gof2r-mods/releases/download/sources/warlord_fleet-source.zip",
    "follows": null
